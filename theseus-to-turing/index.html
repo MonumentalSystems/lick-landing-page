@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-media-base="https://github.com/MonumentalSystems/lick-landing-page/releases/download/theseus-to-turing-v1/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch Theseus to Turing, the 12-song LICK video album, in order.">
+  <title>Theseus to Turing — LICK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #e9eeeb;
+      --surface: #f8faf8;
+      --slate: #23453a;
+      --ink: #17201c;
+      --muted: #56645d;
+      --rule: #cbd6d0;
+      --brass: #785a16;
+      --highlight: #f1e8d2;
+      --chalk: #f4f6ef;
+      --display: "Bodoni Moda", "Didot", Georgia, serif;
+      --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1a16;
+        --surface: #16241f;
+        --slate: #1d3a30;
+        --ink: #e8efe9;
+        --muted: #a2b3aa;
+        --rule: #3c5248;
+        --brass: #d8b462;
+        --highlight: #33301f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
+    a { color: var(--brass); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .6; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+    .wrap { max-width: 1240px; margin: auto; padding: 28px 20px 56px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-bottom: 24px; }
+    .eyebrow, .runtime, .number, .duration, .chip, .order h2 { font-family: var(--mono); }
+    .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+    h1 { font: 700 clamp(36px, 6vw, 60px)/1 var(--display); margin: 6px 0 0; }
+    h1 em { color: var(--brass); font-weight: 500; }
+    .runtime, .duration { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 24px; align-items: start; }
+    @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } }
+    .stage { display: grid; gap: 15px; min-width: 0; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 4px solid var(--slate); border-radius: 7px; }
+    .now, .order { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+    .now { padding: 14px 16px; }
+    .now h2 { font: 700 26px/1.15 var(--display); margin: 0; }
+    .description, .note, #status { color: var(--muted); margin: 6px 0 0; }
+    .note { font-size: 14px; }
+    #status:empty { display: none; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .controls button { min-height: 40px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; }
+    .controls button:hover:not(:disabled) { border-color: var(--brass); }
+    .order h2 { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; margin: 0; padding: 14px 16px 10px; color: var(--muted); }
+    ol { list-style: none; margin: 0; padding: 0; }
+    .track { width: 100%; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 3px 8px; align-items: baseline; text-align: left; padding: 11px 14px; border: 0; border-top: 1px solid var(--rule); background: transparent; }
+    .track:focus-visible { outline-offset: -3px; }
+    .track:hover { background: var(--highlight); }
+    .track[aria-current="true"] { background: var(--slate); color: var(--chalk); }
+    .track[aria-current="true"] .number, .track[aria-current="true"] .duration, .track[aria-current="true"] .summary { color: var(--chalk); }
+    .track[aria-current="true"]:focus-visible { outline-color: var(--chalk); }
+    .order li:last-child .track { border-radius: 0 0 7px 7px; }
+    .number { color: var(--brass); font-size: 13px; }
+    .title { font: 700 17px/1.2 var(--display); }
+    .chip { display: inline-block; margin-inline-start: 5px; padding: 1px 5px; border: 1px solid currentColor; border-radius: 999px; font-size: 10px; text-transform: uppercase; vertical-align: 2px; }
+    .summary { grid-column: 2 / 4; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <a class="eyebrow" href="https://lick.monumentalsystems.com/#discography">LICK discography</a>
+        <h1>Theseus <em>to</em> Turing</h1>
+      </div>
+      <span class="runtime" id="runtime"></span>
+    </header>
+    <main>
+      <section class="stage" aria-label="Video player">
+        <video id="video" controls playsinline preload="metadata" aria-labelledby="title"></video>
+        <div class="now">
+          <div aria-live="polite">
+            <h2 id="title">Captain Theseus</h2>
+            <p class="description" id="description"></p>
+          </div>
+          <div class="controls">
+            <button type="button" id="previous" disabled>Previous song</button>
+            <button type="button" id="next">Next song</button>
+          </div>
+          <p id="status" role="status"></p>
+        </div>
+        <p class="note">Captain Theseus is the finished 1080p cut with lip sync. The remaining videos are draft renders. Songs play in order.</p>
+      </section>
+      <nav class="order" aria-labelledby="running-order">
+        <h2 id="running-order">Running order</h2>
+        <ol id="tracks"></ol>
+      </nav>
+    </main>
+  </div>
+  <script>
+    'use strict';
+
+    const album = [
+      { file: '01-captain-theseus.mp4', title: 'Captain Theseus', seconds: 289.200, final: true,
+        description: "The ship renews itself plank by plank until nobody is sure it's the same ship." },
+      { file: '02-the-agora-smackdown.mp4', title: 'The Agora Smackdown', seconds: 316.958,
+        description: 'Round One: the Greeks take the stage, from the Announcer to Heraclitus and Parmenides.' },
+      { file: '03-zeno-of-elea.mp4', title: 'Zeno of Elea', seconds: 311.857,
+        description: "Round Two: Zeno, Pythagoras, Death, Diogenes, the Sophist, and Socrates' rebuttal." },
+      { file: '04-the-flux-is-not-to-be-tamed.mp4', title: 'The Flux Is Not To Be Tamed', seconds: 402.023,
+        description: 'A Victorian pageant: Bell, Faraday and Maxwell, real glowing fields, and Alexander zapped.' },
+      { file: '05-alexander-polynomial.mp4', title: 'Alexander Polynomial', seconds: 361.623,
+        description: 'The Gordian knot, and the knot theorists who arrive through time to untie it properly.' },
+      { file: '06-achilles-and-the-epsilon.mp4', title: 'Achilles and the Epsilon', seconds: 293.582,
+        description: "The race Achilles can't lose, refereed by Cauchy and Weierstrass's epsilon." },
+      { file: '07-zenos-arrow.mp4', title: "Zeno's Arrow", seconds: 298.023,
+        description: 'Newton and Leibniz kick in through two doors; the secant settles into the tangent.' },
+      { file: '08-euler-installed-doors.mp4', title: 'Euler Installed Doors', seconds: 262.822,
+        description: "A wall of endlessness, a door for every series that shouldn't add up, and −1/12." },
+      { file: '09-why-should-it.mp4', title: 'Why Should It?', seconds: 113.600,
+        description: "Euler at the board like a frightening machine, until Cantor's door creaks open." },
+      { file: '10-theres-more-than-one.mp4', title: "There's More Than One", seconds: 321.623,
+        description: "Cantor's diagonal, a ladder of infinities, and Hilbert's hotel in the doors." },
+      { file: '11-how-many-infinities.mp4', title: 'How Many Infinities?', seconds: 174.423,
+        description: 'The continuum, Gödel and Cohen in the doorway, and a door for every universe.' },
+      { file: '12-godel-says-no.mp4', title: 'Gödel Says No', seconds: 217.223,
+        description: 'The sentence escapes every system, and Turing arrives with tape.' },
+    ];
+
+    const video = document.querySelector('#video');
+    const title = document.querySelector('#title');
+    const description = document.querySelector('#description');
+    const status = document.querySelector('#status');
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const trackList = document.querySelector('#tracks');
+    const mediaBase = new URL(document.documentElement.dataset.mediaBase, document.baseURI);
+    const storageKey = 'lick-theseus-to-turing-v1';
+    let current = 0;
+    let resumeAt = 0;
+
+    function formatDuration(seconds) {
+      const rounded = Math.round(seconds);
+      return `${Math.floor(rounded / 60)}:${String(rounded % 60).padStart(2, '0')}`;
+    }
+
+    function span(className, text) {
+      const element = document.createElement('span');
+      element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    const buttons = album.map((track, index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const name = span('title', track.title);
+      name.append(span('chip', track.final ? 'Final' : 'Draft'));
+      button.type = 'button';
+      button.className = 'track';
+      button.append(span('number', String(index + 1).padStart(2, '0')), name,
+        span('duration', formatDuration(track.seconds)), span('summary', track.description));
+      button.addEventListener('click', () => loadTrack(index, true));
+      item.append(button);
+      trackList.append(item);
+      return button;
+    });
+
+    document.querySelector('#runtime').textContent =
+      `${album.length} songs · ${formatDuration(album.reduce((total, track) => total + track.seconds, 0))}`;
+
+    function savePosition(time = video.currentTime) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ current, time }));
+      } catch {
+        // Some browsers disable storage for local files or private windows.
+      }
+    }
+
+    function getPosition() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved && Number.isInteger(saved.current) && album[saved.current] &&
+            Number.isFinite(saved.time) && saved.time >= 0) {
+          return saved;
+        }
+      } catch {
+        // The album can play without a saved position.
+      }
+      return { current: 0, time: 0 };
+    }
+
+    function loadTrack(index, play, time = 0) {
+      const track = album[index];
+      current = index;
+      resumeAt = time;
+      status.textContent = '';
+      title.textContent = track.title;
+      description.textContent = track.description;
+      buttons.forEach((button, position) => button.setAttribute('aria-current', String(position === index)));
+      previous.disabled = index === 0;
+      next.disabled = index === album.length - 1;
+      video.src = new URL(track.file, mediaBase).href;
+      savePosition(time);
+      if (play) {
+        video.play().catch(error => {
+          if (error.name !== 'AbortError' && current === index && !video.error) {
+            status.textContent = 'Press Play to continue.';
+          }
+        });
+      }
+    }
+
+    video.addEventListener('loadedmetadata', () => {
+      if (resumeAt > 0 && resumeAt < video.duration - 1) video.currentTime = resumeAt;
+      resumeAt = 0;
+    });
+    video.addEventListener('playing', () => { status.textContent = ''; });
+    video.addEventListener('error', () => {
+      status.textContent = 'This video could not load. Select the song to try again.';
+    });
+    video.addEventListener('seeked', () => savePosition());
+    window.addEventListener('pagehide', () => savePosition(resumeAt || (video.ended ? 0 : video.currentTime)));
+    video.addEventListener('ended', () => {
+      if (current < album.length - 1) loadTrack(current + 1, true);
+      else savePosition(0);
+    });
+    previous.addEventListener('click', () => loadTrack(current - 1, true));
+    next.addEventListener('click', () => loadTrack(current + 1, true));
+
+    const position = getPosition();
+    loadTrack(position.current, false, position.time);
+  </script>
+</body>
+</html>
