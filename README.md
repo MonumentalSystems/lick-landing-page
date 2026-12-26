@@ -15,7 +15,7 @@ Open `index.html` in a modern browser. All imagery is local in the `assets/` fol
 ## Discography and sound controls
 
 - The released-music grid links to Science Rap Battles v1, Solvay Smackdown, Steve Net, Mathematics, and AI and Friends on Suno.
-- Agora Smackdown links to the Theseus to Turing video collection. The collection currently identifies Captain Theseus as final and the other videos as draft renders.
+- Agora Smackdown links to the Theseus to Turing player at `theseus-to-turing/`. Captain Theseus is the finished cut and the other videos are draft renders. The player streams the versioned MP4 assets from the `theseus-to-turing-v1` release.
 - Agora Smackdown also plays directly on the site from 12 MP3s in `assets/agora/`, in the video collection's running order. Choose any song, use native audio controls, or move with Previous/Next. Tracks advance automatically; Stop album or the end of the last track returns to the background soundtrack. Pausing a song keeps the background paused.
 - These links open in a new tab and mute the landing page so the background music does not compete with the album or video player. The site's mute control cannot control audio in another tab.
 - Mute/Unmute is available in the sticky navigation and in the featured-single dialog. It silences the idle track, reactor, album player, featured audio/video, and generated effects, including after switching tracks or closing the player. Power On/Off still selects the background soundtrack.
